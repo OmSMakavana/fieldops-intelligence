@@ -281,7 +281,9 @@ fieldops-intelligence/
 │   ├── processed/                         # cleaned CSVs + cleaning logs (generated)
 │   └── database/                          # fieldops.db (generated)
 ├── docs/
+│   ├── architecture.md                    # stages, rule enforcement, design decisions
 │   ├── data_dictionary.md                 # every column, type, rule and planted problem
+│   ├── ai-development-log.md              # what AI did and how it was checked
 │   └── screenshots/
 ├── .github/workflows/tests.yml            # CI
 ├── .streamlit/config.toml                 # dashboard theme
@@ -298,7 +300,8 @@ fieldops-intelligence/
 
 ## AI-assisted development
 
-AI tools wrote much of the first-draft code. The project's value is in checking it. A few real examples:
+AI tools wrote much of the first-draft code. The project's value is in checking it. A few real examples (the full
+record, task by task, is in the [AI development log](docs/ai-development-log.md)):
 
 - **A query that silently returned nothing.** The AI-written "devices with the most errors" query filtered on
   `status = 'error'`, but the data stores `'ERROR'`. SQLite compares text case-sensitively, so the query returned
