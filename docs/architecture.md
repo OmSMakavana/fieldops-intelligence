@@ -31,7 +31,7 @@ That is the main line. Two details are easy to miss:
    engine run over the raw files (for the Data Quality page), and the cleaning logs (for what was fixed and excluded).
 
 ```mermaid
-flowchart LR
+flowchart TB
     G["① Generate<br/>generate_data.py"] --> RAW[("data/raw<br/>4 CSVs + manifest")]
     RAW --> V["② Validate<br/>quality_checks.py"]
     RAW --> C["③ Clean<br/>clean_data.py"]

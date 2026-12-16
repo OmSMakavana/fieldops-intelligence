@@ -10,6 +10,20 @@
 
 ![Operational Overview dashboard](docs/screenshots/overview.jpg)
 
+**Quick start** (Python 3.12+, inside a virtual environment; full steps in [Getting started](#getting-started)):
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.data_generation.generate_data   # synthetic raw data
+python -m src.pipeline                        # clean it and build the database
+python -m streamlit run dashboard/app.py      # open the dashboard
+```
+
+**Contents:** [What it is](#what-it-is) · [Why I built it](#why-i-built-it) · [Features](#features) ·
+[Architecture](#architecture) · [Results](#results-planted-vs-detected) · [Getting started](#getting-started) ·
+[Tests](#running-the-tests) · [Screenshots](#screenshots) · [AI-assisted development](#ai-assisted-development) ·
+[Limitations](#limitations-and-future-improvements)
+
 ---
 
 ## What it is
@@ -88,27 +102,24 @@ the planted problems give a known answer to check against. See
 
 ## Architecture
 
-For every column, its valid values and the rules that check it, see the [data dictionary](docs/data_dictionary.md).
+Full details: [architecture](docs/architecture.md) (stages, where each rule is enforced, design decisions) and the
+[data dictionary](docs/data_dictionary.md) (every column, its valid values and the rules that check it).
 
 ```mermaid
-flowchart LR
-    G["Data generator<br/>generate_data.py"] --> CSV[("Raw CSVs<br/>data/raw")]
-    CSV --> V["Validation engine<br/>quality_checks.py"]
-    CSV --> C["Cleaning<br/>clean_data.py"]
+flowchart TB
+    G["① Data generator<br/>generate_data.py"] --> CSV[("Raw CSVs<br/>data/raw")]
+    CSV --> V["② Validation engine<br/>quality_checks.py"]
+    CSV --> C["③ Cleaning<br/>clean_data.py"]
     V -. same checks .-> C
     C --> P[("Cleaned CSVs + change logs<br/>data/processed")]
-    P --> DB["Strict SQLite import<br/>db.py"]
-    DB --> SQL[("fieldops.db")]
-    SQL --> Q["SQL analytics<br/>queries.py"]
-    Q --> D["Streamlit dashboard<br/>dashboard/"]
-    V --> D
+    P --> DB[("④ fieldops.db<br/>strict import, db.py")]
+    DB --> Q["⑤ SQL analytics<br/>queries.py"]
+    Q --> D["⑥ Streamlit dashboard<br/>dashboard/"]
+    V -- raw-file report --> D
     P -. change logs .-> D
-    T["pytest suite<br/>248 tests"] -. verifies .-> V
-    T -. verifies .-> C
-    T -. verifies .-> DB
-    T -. verifies .-> Q
-    T -. verifies .-> D
 ```
+
+The 248 pytest tests cover every stage and run on each push through GitHub Actions.
 
 | Module | Responsibility |
 |---|---|
