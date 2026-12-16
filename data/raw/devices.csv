@@ -1,0 +1,21 @@
+device_id,device_type,assigned_operator
+DEV-001,Sprayer drone,OP-019
+DEV-002,Handheld GPS,OP-016
+DEV-003,Spreader controller,OP-008
+DEV-004,Tractor GPS unit,OP-011
+DEV-005,Tractor GPS unit,OP-004
+DEV-006,Handheld GPS,OP-007
+DEV-007,Sprayer drone,OP-025
+DEV-008,Spreader controller,OP-002
+DEV-009,Sprayer drone,OP-021
+DEV-010,Sprayer drone,OP-013
+DEV-011,Spreader controller,OP-023
+DEV-012,Handheld GPS,OP-014
+DEV-013,Spreader controller,OP-017
+DEV-014,Handheld GPS,OP-022
+DEV-015,Spreader controller,OP-024
+DEV-016,Handheld GPS,OP-003
+DEV-017,Spreader controller,OP-005
+DEV-018,Sprayer drone,OP-018
+DEV-019,Handheld GPS,OP-020
+DEV-020,Tractor GPS unit,OP-009

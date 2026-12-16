@@ -1,0 +1,5 @@
+# Store text files with LF line endings so the repository is the same on every OS.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.db binary

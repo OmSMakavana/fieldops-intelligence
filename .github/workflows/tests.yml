@@ -1,0 +1,77 @@
+# Runs the FieldOps Intelligence test suite on every push and pull request.
+#
+# No secrets or API keys are used: the tests build their own small datasets
+# and temporary SQLite databases, so the workflow is safe to run on pull
+# requests from forks of this public repository.
+
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+# Least privilege: the workflow only needs to read the code.
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request cancels the older run.
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: Pytest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false # report every Python version, even if one fails
+      matrix:
+        python-version: ["3.12", "3.13"]
+
+    env:
+      PYTHONUNBUFFERED: "1"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Show installed versions
+        run: python -m pip list
+
+      - name: Run the test suite
+        run: >
+          python -m pytest
+          -v -ra --tb=short --color=yes
+          -o junit_family=xunit1
+          --junitxml=test-results/pytest-python-${{ matrix.python-version }}.xml
+
+      - name: Write test summary and failure annotations
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/junit_summary.py test-results/*.xml
+
+      - name: Upload test results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-python-${{ matrix.python-version }}
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: warn
