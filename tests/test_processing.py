@@ -408,3 +408,14 @@ def test_pipeline_command_reports_refused_rows_if_cleaning_ever_misses_one(tmp_p
     assert rejects["reason"].iloc[1:].str.contains("that jobs row was rejected").all()
     with db.open_database(db_path) as conn:
         assert sum(db.table_row_counts(conn).values()) == 0  # strict: nothing committed
+
+
+def test_generated_and_cleaned_files_use_unix_line_endings_on_every_os(tmp_path, full_run):
+    """Files must be byte-identical on Windows, macOS and Linux, so regenerating never shows as a change in git."""
+    _, _, result = full_run
+    datasets, manifest = generate_all(seed=42)
+    raw_files = save_datasets(datasets, manifest, tmp_path / "raw")
+    cleaned_files = cd.save_cleaned(result, tmp_path / "processed")
+
+    for path in [*raw_files, *cleaned_files]:
+        assert b"\r\n" not in path.read_bytes(), path.name

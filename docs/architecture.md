@@ -176,13 +176,13 @@ flowchart TB
 ## Testing and CI
 
 Automated tests independently verify the validation, cleaning, database, analytics and dashboard layers. The
-suite has 248 tests:
+suite has 249 tests:
 
 | File | Tests | Verifies |
 |---|---:|---|
 | `tests/test_validation.py` | 119 | Every rule at two levels: the validation engine and the database constraints |
 | `tests/test_analytics.py` | 66 | Each query against hand-calculated answers; missing GPS evidence matched to the manifest; empty database |
-| `tests/test_processing.py` | 49 | Each fix and exclusion; every raw row kept or excluded; planted problems resolved; cleaned data passes validation and imports with zero rejections; the pipeline |
+| `tests/test_processing.py` | 50 | Each fix and exclusion; every raw row kept or excluded; identical files on every OS; planted problems resolved; cleaned data passes validation and imports with zero rejections; the pipeline |
 | `tests/test_dashboard.py` | 14 | Every page renders through Streamlit's `AppTest`; KPIs match the data; filters; empty and missing data |
 
 - **Isolation.** Tests build their own small datasets, temporary databases and folders. A session-wide guard

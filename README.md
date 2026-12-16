@@ -43,7 +43,7 @@ FieldOps Intelligence takes four raw datasets through a complete pipeline:
 4. **Stores** the cleaned data in a SQLite database whose schema enforces the same rules, so bad rows cannot get in.
 5. **Analyses** it with SQL: workload, durations, GPS evidence, device faults.
 6. **Presents** it in an interactive dark-mode Streamlit dashboard with filters.
-7. **Tests** all of the above with 248 automated pytest tests, which run on every push through GitHub Actions.
+7. **Tests** all of the above with 249 automated pytest tests, which run on every push through GitHub Actions.
 
 ## Why I built it
 
@@ -119,7 +119,7 @@ flowchart TB
     P -. change logs .-> D
 ```
 
-The 248 pytest tests cover every stage and run on each push through GitHub Actions.
+The 249 pytest tests cover every stage and run on each push through GitHub Actions.
 
 | Module | Responsibility |
 |---|---|

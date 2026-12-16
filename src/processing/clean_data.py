@@ -400,14 +400,14 @@ def save_cleaned(result: CleaningResult, output_dir: Path = DEFAULT_OUTPUT_DIR) 
     written = []
     for name, df in result.datasets.items():
         path = output_dir / f"{name}.csv"
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, lineterminator="\n")
         written.append(path)
     for label, df in (("cleaning_changes", result.changes), ("cleaning_excluded", result.excluded)):
         path = output_dir / f"{label}.csv"
-        df.to_csv(path, index=False)
+        df.to_csv(path, index=False, lineterminator="\n")
         written.append(path)
     path = output_dir / "cleaning_summary.json"
-    path.write_text(json.dumps(result.summary(), indent=2), encoding="utf-8")
+    path.write_text(json.dumps(result.summary(), indent=2) + "\n", encoding="utf-8", newline="\n")
     written.append(path)
     return written
 

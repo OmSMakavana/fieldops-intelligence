@@ -475,7 +475,7 @@ def save_datasets(datasets: dict[str, pd.DataFrame], manifest: dict, output_dir:
         df.to_csv(path, index=False, lineterminator="\n")
         written.append(path)
     manifest_path = output_dir / "data_quality_manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     written.append(manifest_path)
     return written
 

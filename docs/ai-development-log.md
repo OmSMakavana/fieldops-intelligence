@@ -44,7 +44,7 @@ AI was a drafting tool, not the decision-maker. The working rules I set for ever
 | AI-drafted tests that were wrong | 2 | `None` vs `NaN`, an expectation that missed a cascade |
 | AI-drafted documentation that was wrong | 3 | Invented example IDs, an inaccurate claim about an error message, an architecture flow that didn't match the code |
 | Problems only visible by looking | 4 | Overlapping legend, cut-off labels, unreadable diagram on GitHub, cursor in a screenshot |
-| Environment and tooling | 4 | UTF-16 `requirements.txt`, staged cache files, PowerShell `&&`, a misleading dependency check |
+| Environment and tooling | 5 | UTF-16 `requirements.txt`, staged cache files, PowerShell `&&`, a misleading dependency check, Windows line endings |
 | "Bugs" that turned out to be correct behaviour | 2 | Extra missing-field rows, extra rejected GPS points |
 
 ---
@@ -141,6 +141,16 @@ AI was a drafting tool, not the decision-maker. The working rules I set for ever
 | **How it was caught** | 1: listing every staged file before committing. 2 and 4: viewing the published page. 3: reviewing commands against the shells people actually use. |
 | **Fix and verification** | 1: everything was unstaged, the ignore file written and the staging repeated. Nothing unwanted ever reached a commit. 2: the diagram was redrawn top to bottom and rechecked on GitHub. 3: one command per line. 4: screenshot retaken. Before any push, a from-scratch rebuild in a temporary folder reproduced every number in the docs. |
 
+### Final completion check
+
+| | |
+|---|---|
+| **Task** | Confirm the finished project works for someone starting from nothing |
+| **Drafted with AI** | A full run-through from a fresh clone of the GitHub repository: new virtual environment, install, generate, validate, pipeline, tests |
+| **What was wrong** | Everything worked, but on Windows, regenerating the data made git report the manifest as changed. That contradicted the README's claim that the data is recreated byte for byte. The generator wrote its CSVs with Unix line endings but the manifest with Windows ones, and the cleaning output had the same mismatch. |
+| **How it was caught** | Running `git status` after regenerating in the fresh clone, which is exactly what a reviewer on Windows would see. |
+| **Fix and verification** | Every generated file is now written with Unix line endings on every OS. A new test checks every generated and cleaned file for Windows line endings, and it was confirmed to fail when the fix is removed. |
+
 ---
 
 ## What I took from it
@@ -163,7 +173,7 @@ AI was a drafting tool, not the decision-maker. The working rules I set for ever
 ## Re-running the checks yourself
 
 ```bash
-python -m pytest                                # 248 tests, including the ones named above
+python -m pytest                                # 249 tests, including the ones named above
 python -m src.data_generation.generate_data     # regenerates data/raw byte for byte (seed 42)
 python -m src.validation.quality_checks         # 150 issues: 30 critical, 120 high
 python -m src.pipeline                          # 25,719 rows kept, 301 excluded, 0 refused by the database
