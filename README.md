@@ -300,7 +300,7 @@ fieldops-intelligence/
 
 ## AI-assisted development
 
-AI tools wrote much of the first-draft code. The project's value is in checking it. A few real examples (the full
+I used AI to speed up first drafts, and made checking its output part of every step. A few real examples (the full
 record, task by task, is in the [AI development log](docs/ai-development-log.md)):
 
 - **A query that silently returned nothing.** The AI-written "devices with the most errors" query filtered on
